@@ -1,0 +1,283 @@
+<!--
+  HOW TO ADD A NEW MEETING'S NOTES
+  --------------------------------
+  1. Find the list container (the element with id "other-list") below.
+  2. Copy one whole <details class="meeting">...</details> block (including
+     the closing tag) and paste it as the FIRST entry in that list (newest on top).
+  3. Update the <summary> line's date/title and the id (other-M-D-YY).
+  4. Replace the content inside with the new meeting's content.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Other Meetings — Meeting Notes</title>
+<style>
+  :root{
+    --bg:#f7f5ef;
+    --card:#ffffff;
+    --ink:#1f2a24;
+    --ink-soft:#5b6a61;
+    --accent:#2f5d4c;
+    --accent-ink:#ffffff;
+    --line:#e2ddd0;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#15181a;
+      --card:#1f2427;
+      --ink:#eceae4;
+      --ink-soft:#a4ac9f;
+      --accent:#5fae8c;
+      --accent-ink:#0f1310;
+      --line:#31383a;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+    font-size:18px;
+  }
+  .wrap{
+    max-width:680px;
+    margin:0 auto;
+    padding:40px 20px 60px;
+  }
+  .back-link{
+    display:inline-block;
+    color:var(--accent);
+    text-decoration:none;
+    font-weight:600;
+    font-size:0.95rem;
+    margin-bottom:24px;
+  }
+  .back-link:hover{text-decoration:underline;}
+  header{margin-bottom:22px;}
+  h1{
+    font-family:Georgia,"Iowan Old Style",serif;
+    font-size:1.9rem;
+    margin:0 0 6px;
+    letter-spacing:-0.01em;
+  }
+  .sub{
+    color:var(--ink-soft);
+    font-size:1rem;
+    margin:0;
+  }
+
+  .tabs{
+    display:flex;
+    gap:8px;
+    margin:24px 0 20px;
+    border-bottom:2px solid var(--line);
+  }
+  .tab-btn{
+    appearance:none;
+    border:none;
+    background:none;
+    font-family:inherit;
+    font-size:1rem;
+    font-weight:700;
+    color:var(--ink-soft);
+    padding:10px 4px 12px;
+    cursor:pointer;
+    border-bottom:3px solid transparent;
+    margin-bottom:-2px;
+  }
+  .tab-btn.active{
+    color:var(--accent);
+    border-bottom-color:var(--accent);
+  }
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  .meeting{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    margin-bottom:16px;
+    overflow:hidden;
+  }
+  .meeting > summary{
+    padding:16px 20px;
+    font-weight:700;
+    font-size:1.05rem;
+    cursor:pointer;
+    list-style:none;
+  }
+  .meeting > summary::-webkit-details-marker{display:none;}
+  .meeting > summary::before{
+    content:"▸";
+    display:inline-block;
+    margin-right:8px;
+    color:var(--accent);
+    transition:transform 0.15s ease;
+  }
+  .meeting[open] > summary::before{
+    transform:rotate(90deg);
+  }
+  .meeting-body{
+    padding:0 20px 20px;
+  }
+  .section{
+    margin-bottom:16px;
+    padding-top:14px;
+    border-top:1px solid var(--line);
+  }
+  .section:first-child{border-top:none;padding-top:0;}
+  .section h3{
+    font-size:0.95rem;
+    margin:0 0 8px;
+    color:var(--accent);
+  }
+  .quote{
+    font-style:italic;
+    color:var(--ink);
+    font-size:0.98rem;
+    line-height:1.5;
+    margin:0 0 10px;
+    padding-left:12px;
+    border-left:3px solid var(--accent);
+  }
+  .section ul{
+    margin:0;
+    padding-left:20px;
+  }
+  .section li{
+    margin-bottom:6px;
+    font-size:0.96rem;
+  }
+  .section li::marker{color:var(--accent);}
+  .section a{color:var(--accent);font-weight:600;text-decoration:none;}
+  .section a:hover{text-decoration:underline;}
+  .empty-day{
+    color:var(--ink-soft);
+    font-size:0.95rem;
+    padding:20px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+  }
+  footer{
+    color:var(--ink-soft);
+    font-size:0.8rem;
+    text-align:center;
+    margin-top:32px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="index-mens-group.html">← Back to Home Page</a>
+
+  <header>
+    <h1>Other Meetings</h1>
+    <p class="sub">One-off and holiday-break meetings, newest first</p>
+  </header>
+
+    <div id="other-list">
+
+      <details class="meeting" id="other-12-21-26" open>
+        <summary>12-21-26 — Intentionality</summary>
+        <div class="meeting-body">
+
+          <div class="section">
+            <h3>Key Verses</h3>
+            <ul>
+              <li>John 15:4-5</li>
+              <li>1 Corinthians 6:12</li>
+              <li>2 Corinthians 10:3-6 (Intro)</li>
+              <li>2 Timothy 1:9</li>
+              <li>2 Timothy 2:1-4</li>
+              <li>1 Timothy 6:11-12</li>
+            </ul>
+          </div>
+
+          <div class="section">
+            <h3>Intro</h3>
+            <p class="quote">"For although we live in the flesh, we do not wage war according to the flesh, since the weapons of our warfare are not of the flesh, but are powerful through God for the demolition of strongholds. We demolish arguments and every proud thing that is raised up against the knowledge of God, and we take every thought captive to obey Christ. And we are ready to punish any disobedience, once your obedience is complete." (2 Cor. 10:3-6)</p>
+          </div>
+
+          <div class="section">
+            <h3>Discussion Question #1</h3>
+            <p class="quote">"Remain in me, and I in you. Just as a branch is unable to produce fruit by itself unless it remains on the vine, neither can you unless you remain in me. I am the vine; you are the branches. The one who remains in me and I in him produces much fruit, because you can do nothing without me." (John 15:4-5)</p>
+            <p>We're called to remain in God and He will remain in us — what are some of the most common things that prevent us or pull us away from remaining in Him… When we get busy/stressed/anxious/fearful are we turning to God first or last in those moments?</p>
+            <ul>
+              <li>Big issue can be so many different voices all going on at once; expectations really get in the way as well. Those voices/expectations can get in the way with us focusing on our relationship with God and leading my family/myself in obedience to God.</li>
+              <li>Busyness and everyday life can definitely get in the way of being intentional; if we start with recognizing God's presence and being thankful for Him &rarr; it allows you to set the tone.</li>
+            </ul>
+          </div>
+
+          <div class="section">
+            <h3>Discussion Question #2</h3>
+            <p class="quote">"He has saved us and called us with a holy calling, not according to our works, but according to his own purpose and grace, which was given to us in Christ Jesus before time began." (2 Tim. 1:9)</p>
+            <p>How can we be in the right place to answer God's call for us? How can we remain in a constant state of readiness to act on the moves of the Holy Spirit?</p>
+            <ul>
+              <li>Don't look for understanding. You are called to surrender; surrender yourself and your circumstance to Christ and then He will work through you. We have to become more vulnerable in dying to yourself so you can live in Christ.</li>
+              <li>Before time began... that's the idea of Christianity; God already knew it was going to happen, He knows what will happen with you and your life. God exists and operates outside of the snowglobe. You are inside time, you are beneath the creator, so being vulnerable/humble/meek is what God is looking to work through and uplift. Sacramentals — iconography that points you to God; helps me to always be primed to orient myself towards who God called me to be and to constantly remind me of His presence, strength, and mercy. Surround yourself with the signs pointing to God and it'll be easier to get oriented correctly.</li>
+            </ul>
+          </div>
+
+          <div class="section">
+            <h3>Discussion Question #3</h3>
+            <p class="quote">"Everything is permissible for me, but not everything is beneficial. Everything is permissible for me, but I will not be mastered by anything." (1 Cor. 6:12)</p>
+            <p>What are some things in our lives that aren't inherently sinful — but cause us to become distracted or mastered by something that isn't what God's called us to?</p>
+            <ul>
+              <li>When I'm in a situation and I employ a defense mechanism using logic/reasoning in an emotional situation which isn't inherently sinful but it can get us away from being in an emotional/spiritual state and that can take away from our relationship with God. My first instinct is to problem solve, not to love on others or <em>feel</em> the process.</li>
+              <li>Getting overly attached to work; chasing success/wealth can lead to sacrificing time with your family or in cultivating your relationship with God.</li>
+            </ul>
+          </div>
+
+          <div class="section">
+            <h3>Discussion Question #4</h3>
+            <p class="quote">"But you, man of God, flee from these things, and pursue righteousness, godliness, faith, love, endurance, and gentleness. Fight the good fight of the faith. Take hold of eternal life to which you were called and about which you have made a good confession in the presence of many witnesses." (1 Tim. 6:11-12)</p>
+            <p>Paul lists these attributes when talking to Timothy: righteousness, godliness, faith, love, endurance, gentleness. Which one do you most need to pursue right now, and what's one specific thing you could do this week to chase it, not just hope for it?</p>
+            <ul>
+              <li>Gentleness — can be very quick to react rather than taking a step back and looking at the situation from a bird's-eye view. I'd rather do what's right in a situation rather than just having a knee-jerk reaction.</li>
+              <li>Godliness — just not making the time/priority to pray/read my Bible when I have no excuse not to. Prioritizing focusing on my relationship</li>
+            </ul>
+          </div>
+
+          <div class="section">
+            <h3>Closing Thought</h3>
+            <p class="quote">"You, therefore, my son, be strong in the grace that is in Christ Jesus. What you have heard from me in the presence of many witnesses, commit to faithful men who will be able to teach others also. Share in suffering as a good soldier of Christ Jesus. No one serving as a soldier gets entangled in the concerns of civilian life; he seeks to please the commanding officer." (2 Tim. 2:1-4)</p>
+          </div>
+
+          <div class="section">
+            <h3>Prayer Requests</h3>
+            <ul>
+              <li>NICU babies</li>
+              <li>Christmas — a good Christmas, focusing on the reason for the season and praying for those who are not with all their families; joy, peace, and hope for all</li>
+              <li>Feel the presence and the direction of the Holy Spirit and then walk it in</li>
+              <li>Chase's engagement to Nina — a happy, healthy, Christ-filled marriage</li>
+              <li>Peace and patience during the holiday time</li>
+            </ul>
+          </div>
+
+        </div>
+      </details>
+
+  </div>
+
+  <footer>The Locker Room</footer>
+</div>
+<script>
+(function(){
+  // Jump straight to a meeting when the link ends in #id
+  function jump(){
+    const id=location.hash.slice(1); if(!id) return;
+    const el=document.getElementById(id); if(!el) return;
+    el.open=true;
+    el.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  window.addEventListener("hashchange",jump);
+  jump();
+})();
+</script>
+</body>
+</html>
